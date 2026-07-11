@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Receipt Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Input Form Section -->
+        <section class="form-section">
+            <div class="glass-panel">
+                <h1>Rent Calculator</h1>
+                <p class="subtitle">Generate professional rent receipts instantly.</p>
+
+                <form id="rent-form">
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label for="tenant-name">Tenant Name</label>
+                            <input type="text" id="tenant-name" placeholder="e.g. Usha" value="Usha" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="receipt-date">Date</label>
+                            <input type="date" id="receipt-date" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rent-amount">Rent Amount (Rs)</label>
+                        <input type="number" id="rent-amount" placeholder="8000" value="8000" required>
+                    </div>
+
+                    <div class="section-divider">Water Bill</div>
+                    
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label for="water-prev">Previous Reading</label>
+                            <input type="number" id="water-prev" placeholder="666500" value="666500" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="water-pres">Present Reading</label>
+                            <input type="number" id="water-pres" placeholder="673700" value="673700" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="water-rate">Rate/Litre (Rs)</label>
+                            <input type="number" id="water-rate" placeholder="0.12" value="0.12" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="section-divider">Additional Charges</div>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label" for="toggle-motor">Include Motor Charges</label>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-motor" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="input-group" id="motor-input-group">
+                        <input type="number" id="motor-amount" placeholder="90" value="90">
+                    </div>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label" for="toggle-maintenance">Include Maintenance</label>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-maintenance" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="input-group" id="maintenance-input-group">
+                        <input type="number" id="maintenance-amount" placeholder="300" value="300">
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="preview-section">
+            <div class="preview-header">
+                <h2>Receipt Preview</h2>
+                <button id="download-btn" class="primary-btn">Download Receipt</button>
+            </div>
+            
+            <!-- The actual receipt to be converted to image -->
+            <div class="receipt-container-wrapper">
+                <div id="receipt" class="receipt-box">
+                    <div class="receipt-header">
+                        <div class="r-name" id="r-name">Usha</div>
+                        <div class="r-date" id="r-date">Date: 10/06/26</div>
+                    </div>
+                    
+                    <div class="receipt-row">
+                        <div class="r-label"><span class="r-underline">Rent</span> -</div>
+                        <div class="r-value" id="r-rent-val">8,000</div>
+                    </div>
+
+                    <div class="receipt-row r-water-row">
+                        <div class="r-label">Water-</div>
+                        <div class="r-calc">
+                            <span class="r-underline">(<span id="r-w-pres">673700</span> – <span id="r-w-prev">666500</span> = <span id="r-w-diff">7,200</span>)</span>* <span id="r-w-rate">0.12</span>=
+                        </div>
+                        <div class="r-value" id="r-water-val">864</div>
+                    </div>
+
+                    <div class="receipt-row" id="r-row-motor">
+                        <div class="r-label">Motor-</div>
+                        <div class="r-value" id="r-motor-val">90</div>
+                    </div>
+
+                    <div class="receipt-row" id="r-row-maintenance">
+                        <div class="r-label">Maintenance -</div>
+                        <div class="r-value" id="r-maintenance-val">300</div>
+                    </div>
+
+                    <div class="receipt-footer">
+                        <div class="r-total">Total – Rs <span id="r-total-val">9,254</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- html2canvas Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
