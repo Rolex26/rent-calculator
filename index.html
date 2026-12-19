@@ -77,6 +77,33 @@
                         <input type="number" id="maintenance-amount" placeholder="300" value="300">
                     </div>
 
+                    <div class="section-divider section-divider-with-action">
+                        <span>Other Extra Charges</span>
+                        <button type="button" id="add-charge-btn" class="secondary-btn">+ Add Charge</button>
+                    </div>
+
+                    <div class="quick-charges" aria-label="Quick add common charges">
+                        <span class="quick-charges-label">Quick add:</span>
+                        <button type="button" class="quick-chip" data-charge-name="Balance">+ Balance</button>
+                        <button type="button" class="quick-chip" data-charge-name="Cleaning">+ Cleaning</button>
+                        <button type="button" class="quick-chip" data-charge-name="Electricity">+ Electricity</button>
+                        <button type="button" class="quick-chip" data-charge-name="Repairs">+ Repairs</button>
+                    </div>
+
+                    <div id="extra-charges-list" class="extra-charges-list" aria-live="polite"></div>
+                    <p class="field-hint">Type any charge name and amount (use negative amounts like -200 to deduct).</p>
+
+                    <datalist id="charge-name-suggestions">
+                        <option value="Balance"></option>
+                        <option value="Cleaning"></option>
+                        <option value="Electricity"></option>
+                        <option value="Repairs"></option>
+                        <option value="Parking"></option>
+                        <option value="Water Tanker"></option>
+                        <option value="Garbage"></option>
+                        <option value="Advance"></option>
+                    </datalist>
+
                 </form>
             </div>
         </section>
@@ -118,6 +145,8 @@
                         <div class="r-label">Maintenance -</div>
                         <div class="r-value" id="r-maintenance-val">300</div>
                     </div>
+
+                    <div id="r-extra-rows"></div>
 
                     <div class="receipt-footer">
                         <div class="r-total">Total – Rs <span id="r-total-val">9,254</span></div>
