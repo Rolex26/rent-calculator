@@ -34,7 +34,7 @@ Lightweight, zero-build web app for calculating monthly rent, water meter usage,
 ## Export & Print Notes
 
 - **PNG Export:** Uses `html2canvas` from `cdnjs.cloudflare.com`, so an internet connection is required when loading the page for image export to work. Filenames sanitize special path characters (`\ / : * ? " < > |`).
-- **Printing / Saving as PDF:** The stylesheet does not currently include dedicated `@media print` rules. For clean PDFs or printouts, download the PNG receipt first and print or share the image directly.
+- **Printing / Saving as PDF:** `css/styles.css` includes `@media print` rules that hide the input form and preview controls so you can print or save `#receipt` directly as a clean PDF via `Ctrl+P` / `Cmd+P` (or export as PNG first).
 
 ## Running Locally
 
