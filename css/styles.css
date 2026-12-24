@@ -501,3 +501,44 @@ input:checked + .slider:before {
         min-width: 120px;
     }
 }
+
+@media print {
+    @page {
+        margin: 12mm;
+    }
+
+    body {
+        display: block;
+        min-height: 0;
+        padding: 0;
+        background: #ffffff;
+    }
+
+    .app-container {
+        display: block;
+        max-width: none;
+    }
+
+    .form-section,
+    .preview-header {
+        display: none !important;
+    }
+
+    .preview-section,
+    .receipt-container-wrapper {
+        display: block;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .receipt-box {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 24px 16px;
+        box-shadow: none;
+    }
+}
